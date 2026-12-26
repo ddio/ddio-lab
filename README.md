@@ -29,9 +29,11 @@ build.sh               重建整個站
 
 1. 建 `projects/<代稱>/`，放 `pages.json`（第一筆是專案首頁）和產生 `site/<代稱>/` 的 `build.sh`。
 2. `./build.sh` 重建並檢查。
-3. `npx wrangler deploy` 部署。
+3. commit 後推上 `main`，GitHub Actions 會先檢查分享規則，再部署到 Cloudflare（`.github/workflows/deploy.yml`）。
 
-需要 Python 3、Node 和 Chrome（產生分享圖用）。
+`site/` 是在本機產生後一併 commit 的，CI 不重建，只檢查和部署。本機重建需要 Python 3 和 Chrome（產生分享圖用）。
+
+部署用的 `CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID` 放在倉庫的 Actions secrets。
 
 ## 授權
 
