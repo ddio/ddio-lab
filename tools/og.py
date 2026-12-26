@@ -31,7 +31,7 @@ addEventListener('load',()=>{
   const box=document.getElementById('ogf'); box.appendChild(fig);
   const st=document.createElement('style'); st.textContent='html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:#fff}#ogw{position:absolute;inset:0;padding:44px 72px 0}#ogk{border-top:6px solid #111;padding-top:16px;font-size:24px;color:#5f5f5f;letter-spacing:.08em}#ogs{position:absolute;right:72px;top:64px;font-size:22px;color:#5f5f5f}#ogh{font-size:54px;line-height:1.25;margin:10px 0 6px}#ogc{font-size:22px;color:#5f5f5f;margin-bottom:14px}#ogf figure{margin:0;border:0;padding:0;width:704px;transform-origin:0 0}#ogf .cap2{display:none}';
   document.head.appendChild(st);
-  const avail=630-box.getBoundingClientRect().top-28, h=fig.getBoundingClientRect().height; const z=Math.min(1.5,avail/h);
+  const avail=630-box.getBoundingClientRect().top-28, h=fig.getBoundingClientRect().height; let z=Math.min(1.5,avail/h); if(z>=1) z=Math.floor(z*2)/2;  // 整數或半倍，格子圖的間距才會一致
   fig.style.transform='scale('+z+')';
 });
 </script>'''

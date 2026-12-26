@@ -79,8 +79,9 @@ thead th{font-weight:500;color:var(--muted);font-size:.8rem;border-bottom:1px so
 .waffle .pair{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
 .waffle .pair span{display:block;font-size:.78rem;color:var(--muted);margin-bottom:.25rem}
 .waffle h4{margin:0 0 .35rem;font-size:.92rem;font-weight:700}
-.waffle .grid{display:grid;grid-template-columns:repeat(10,1fr);gap:1.5px}
-.waffle .grid i{aspect-ratio:1;display:block}
+.waffle .grid{display:grid;grid-template-columns:repeat(10,11px);gap:2px}
+.waffle .grid i{width:11px;height:11px;display:block}
+@media (min-width:640px){.waffle .grid{grid-template-columns:repeat(10,13px)} .waffle .grid i{width:13px;height:13px}}
 .waffle p{margin:.4rem 0 0;font-size:.78rem;color:var(--muted);line-height:1.5}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:0 1.6rem;border-top:1px solid var(--ink)}
 .card{padding:.9rem 0 1.1rem;border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:.35rem}
