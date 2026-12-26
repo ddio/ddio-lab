@@ -1,0 +1,4 @@
+_single.html
+__pycache__/
+.wrangler/
+node_modules/

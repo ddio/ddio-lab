@@ -1,0 +1,37 @@
+# ddio lab
+
+ddio 的實驗與初探，放在 <https://lab.ddio.io/>。每個專案一個資料夾，全部是靜態網頁。
+
+## 專案
+
+| 路徑 | 內容 |
+|---|---|
+| [`/fb-rental-first-look/`](https://lab.ddio.io/fb-rental-first-look/) | 誰在用臉書招租？臉書租屋資料初探 |
+
+## 結構
+
+```
+projects/<專案代稱>/   原始資料與產生腳本；pages.json 列出每一頁的標題與分享圖文
+site/                  部署出去的靜態檔（site/<專案代稱>/<頁>/index.html）
+tools/                 分享圖、首頁、規則檢查
+build.sh               重建整個站
+```
+
+## 規則
+
+1. **每一頁都要有社群分享圖文。** `site/` 底下每個 `index.html` 都要有 `og:title`、`og:description`、`og:image`、`og:url` 和 `twitter:card`（`summary_large_image`），而且每頁有自己的 1200×630 分享圖 `og.png`、自己的標題和一句話摘要，不共用。`tools/check_social.py` 會檢查，不合格不部署。
+2. **每一頁有自己的網址。** 報告分成幾篇就有幾個路徑，不用 `#` 切換。
+3. **只放靜態檔。** 新增專案不需要動 DNS 或伺服器設定。
+4. 專案代稱用英文小寫加連字號。
+
+## 新增專案
+
+1. 建 `projects/<代稱>/`，放 `pages.json`（第一筆是專案首頁）和產生 `site/<代稱>/` 的 `build.sh`。
+2. `./build.sh` 重建並檢查。
+3. `npx wrangler deploy` 部署。
+
+需要 Python 3、Node 和 Chrome（產生分享圖用）。
+
+## 授權
+
+內容以 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant) 分享。引用的資料集各自依原授權。

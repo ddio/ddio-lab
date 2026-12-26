@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>資料與方法｜誰在用臉書招租？</title>
+<meta name="description" content="26 個臉書租屋社團一週 19,385 則貼文，對照同一週 591 新上架物件：資料範圍、用詞定義與限制。">
+<link rel="canonical" href="https://lab.ddio.io/fb-rental-first-look/appendix/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ddio lab">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="資料與方法｜誰在用臉書招租？">
+<meta property="og:description" content="26 個臉書租屋社團一週 19,385 則貼文，對照同一週 591 新上架物件：資料範圍、用詞定義與限制。">
+<meta property="og:url" content="https://lab.ddio.io/fb-rental-first-look/appendix/">
+<meta property="og:image" content="https://lab.ddio.io/fb-rental-first-look/appendix/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="資料與方法｜誰在用臉書招租？">
+<meta name="twitter:description" content="26 個臉書租屋社團一週 19,385 則貼文，對照同一週 591 新上架物件：資料範圍、用詞定義與限制。">
+<meta name="twitter:image" content="https://lab.ddio.io/fb-rental-first-look/appendix/og.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;900&display=swap">
+<style>
+/* 版面：報導式單欄。細線分隔、無圓角、無色塊卡片；襯線標題＋黑體內文。來源對照色：591 灰、臉書墨藍；分類色：雅房業者 青綠、其他大量貼文者 藍、個人 橘、中間 淺灰 */
+:root{
+  color-scheme: light;
+  --paper:#ffffff; --ink:#111111; --muted:#5f5f5f; --rule:#d9d9d9; --hair:#ececec;
+  --b591:#9aa3ad; --fb:#12324f;
+  --c-room:#00a383; --c-big:#2a6fc9; --c-one:#e8672a; --c-mid:#cfd3d7;
+  --line:#b3261e; --band:#f3dcd8;
+  --display:"Noto Serif TC","Songti TC",serif; --body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{background:var(--paper)}
+body{margin:0;color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.85}
+main{max-width:44rem;margin:0 auto;padding:2.5rem 1.25rem 5rem}
+header{border-top:3px solid var(--ink);padding-top:.9rem}
+header .kicker{font-size:.8rem;color:var(--muted);letter-spacing:.14em;margin:0}
+h1{font-family:var(--display);font-weight:900;font-size:2.6rem;line-height:1.25;margin:.5rem 0 0;letter-spacing:.01em}
+header .sub{color:var(--muted);margin:.7rem 0 0;font-size:.98rem;line-height:1.7}
+h2{font-family:var(--display);font-weight:900;font-size:1.5rem;line-height:1.4;margin:0 0 .7rem}
+h3{font-size:1rem;font-weight:700;margin:1.6rem 0 .4rem}
+p{margin:0 0 1rem}
+a{color:var(--ink);text-underline-offset:.2em;overflow-wrap:anywhere}
+.tabs{display:flex;flex-wrap:wrap;gap:0 1.4rem;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-top:1.6rem;padding:.55rem 0;position:sticky;top:0;background:var(--paper);z-index:3}
+.tabs a{text-decoration:none;color:var(--muted);font-size:.92rem;padding:.15rem 0;border-bottom:2px solid transparent;white-space:nowrap}
+.tabs a[aria-current="page"]{color:var(--ink);font-weight:700;border-bottom-color:var(--ink)}
+.tabs a:focus-visible,.next:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.part{padding-top:2.2rem}
+.part>section{margin-bottom:3rem}
+
+.q .label{font-size:.8rem;color:var(--muted);letter-spacing:.14em;margin:0 0 .3rem}
+.q .ask{font-family:var(--display);font-size:1.5rem;font-weight:900;line-height:1.5;margin:0 0 .9rem}
+.q ul{margin:0;padding:0;list-style:none;border-top:1px solid var(--rule)}
+.q li{padding:.6rem 0;border-bottom:1px solid var(--hair)}
+.say{font-family:var(--display);font-size:1.12rem;font-weight:600;line-height:1.7}
+.how{color:var(--muted);font-size:.85rem;line-height:1.7;margin-top:.8rem}
+.plain{margin:0 0 1rem;padding-left:1.2rem;font-size:.98rem;line-height:1.8}
+.plain li{margin-bottom:.35rem}
+figure{margin:1.6rem 0 0;border-top:1px solid var(--ink);padding-top:.7rem;counter-increment:fig}
+.part{counter-reset:fig}
+figcaption{font-size:1rem;font-weight:700;line-height:1.5}
+figcaption::before{content:"圖 " counter(fig) "　";font-weight:400;color:var(--muted);font-size:.85rem;letter-spacing:.05em}
+figure .cap2{font-size:.86rem;color:var(--muted);margin:.15rem 0 .8rem;line-height:1.6}
+figure svg{display:block;width:100%;height:auto;overflow:visible}
+figure svg text{font-family:var(--body);fill:var(--ink)}
+.src{font-size:.78rem;color:var(--muted);margin:.7rem 0 0;border-top:1px solid var(--hair);padding-top:.4rem}
+.legend{display:flex;flex-wrap:wrap;gap:.2rem 1.2rem;font-size:.84rem;color:var(--muted);margin:0 0 .8rem}
+.legend span{display:inline-flex;align-items:center;gap:.4rem}
+.legend i{width:.7rem;height:.7rem;display:inline-block;flex:none}
+details{margin-top:.6rem;font-size:.84rem;color:var(--muted)}
+details summary{cursor:pointer}
+.tablewrap{overflow-x:auto;margin-top:.5rem}
+table{border-collapse:collapse;width:100%;font-size:.88rem;font-variant-numeric:tabular-nums;color:var(--ink)}
+th,td{padding:.4rem .6rem;text-align:right;border-bottom:1px solid var(--hair);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+thead th{font-weight:500;color:var(--muted);font-size:.8rem;border-bottom:1px solid var(--ink)}
+.waffles{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1.6rem 2.2rem}
+.waffle .pair{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.waffle .pair span{display:block;font-size:.78rem;color:var(--muted);margin-bottom:.25rem}
+.waffle h4{margin:0 0 .35rem;font-size:.92rem;font-weight:700}
+.waffle .grid{display:grid;grid-template-columns:repeat(10,1fr);gap:1.5px}
+.waffle .grid i{aspect-ratio:1;display:block}
+.waffle p{margin:.4rem 0 0;font-size:.78rem;color:var(--muted);line-height:1.5}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:0 1.6rem;border-top:1px solid var(--ink)}
+.card{padding:.9rem 0 1.1rem;border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:.35rem}
+.card h3{margin:0;font-family:var(--display);font-size:1.08rem;font-weight:900;line-height:1.5}
+.card .big{font-family:var(--display);font-size:2.1rem;font-weight:900;line-height:1.15;font-variant-numeric:tabular-nums}
+.card .big small{font-family:var(--body);font-size:.82rem;font-weight:400;color:var(--muted);margin-left:.35rem}
+.card p{margin:0;font-size:.92rem;line-height:1.7}
+.card .tag{font-size:.76rem;color:var(--muted);letter-spacing:.12em}
+.card .tag::before{content:"";display:inline-block;width:.55rem;height:.55rem;margin-right:.4rem;background:var(--c-mid)}
+.card.room .tag::before{background:var(--c-room)} .card.bigp .tag::before{background:var(--c-big)} .card.one .tag::before{background:var(--c-one)}
+.card .but{font-size:.84rem;color:var(--muted)}
+.card .but::before{content:"未定之處　";color:var(--ink);font-weight:700}
+.next{display:inline-block;color:var(--ink);font-size:.95rem;font-weight:700;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:.05rem}
+.next::after{content:" →"}
+.card .next{align-self:flex-start;margin-top:.2rem;font-size:.86rem}
+.foot{margin-top:3rem;border-top:1px solid var(--ink);padding-top:.8rem;font-size:.8rem;color:var(--muted);line-height:1.7}
+.caveat{border-top:1px solid var(--ink);padding-top:1rem}
+@media (max-width:420px){body{font-size:16px} h1{font-size:2rem} .q .ask{font-size:1.25rem}}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <p class="kicker">開放台灣民間租屋資料．初探報告</p>
+  <h1>誰在用臉書招租？</h1>
+  <p class="sub">以 26 個臉書租屋社團一週的貼文（2026/12/19–12/25），對照同一週 591 租屋網的新上架物件。</p>
+</header>
+
+<nav class="tabs" aria-label="篇章">
+  <a href="../">摘要</a>
+  <a href="../who/">一、誰在貼</a>
+  <a href="../coliving/">二、雙北的共生宅</a>
+  <a href="../taichung/">三、台中的大戶</a>
+  <a href="../open/">四、還沒有答案的現象</a>
+  <a href="../appendix/" aria-current="page">附錄：資料與方法</a>
+</nav>
+<div class="part on">
+<section>
+  <h2>資料</h2>
+  <ul class="plain">
+    <li><strong>臉書</strong>：26 個租屋社團一週的貼文，共 19,385 則，其中出租 17,096 則。由程式讀出地區、房型、租金；一則貼好幾間的拆開算。去掉重複後，六都約 6,100 間。</li>
+    <li><strong>591</strong>：同一週第一次出現的物件。雅房和套房另外讀了標題與說明文字（四個城市，8,762 筆）。</li>
+    <li>只看臉書社團有涵蓋的縣市。各縣市收的社團數不同：雙北 13 個、台中 4 個、高雄、台南、桃園各 2 個。</li>
+  </ul>
+</section>
+
+<section>
+  <h2>兩邊的基本輪廓</h2>
+  <figure>
+    <figcaption>一週的量：591 新上架與臉書（去掉重複後）</figcaption>
+    <div class="legend"><span><i style="background:var(--b591)"></i>591</span><span><i style="background:var(--fb)"></i>臉書</span></div>
+    <div id="vol"></div>
+  </figure>
+  <figure style="margin-top:1rem">
+    <figcaption>房型組成與資料完整度</figcaption>
+    <div class="legend"><span><i style="background:var(--b591)"></i>591</span><span><i style="background:var(--fb)"></i>臉書</span></div>
+    <div id="mix"></div>
+  </figure>
+  <p class="how">兩邊的量不是同一件事的大小比較：臉書的量取決於收了哪些社團。臉書的坪數只有三分之一的貼文有寫；套房有八成分不出獨立或分租。</p>
+</section>
+
+<section>
+  <h2>新北市雅房的對照數字</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th></th><th>臉書</th><th>591</th></tr></thead>
+    <tbody>
+      <tr><td>寫明共生、共居</td><td>49%</td><td>19%</td></tr>
+      <tr><td>提到公共空間、客廳共用</td><td>68%</td><td>30%</td></tr>
+      <tr><td>提到定期打掃</td><td>29%</td><td>10%</td></tr>
+      <tr><td>來自一週貼 5 間以上的人</td><td>59%</td><td>26%</td></tr>
+      <tr><td>來自只貼 1 間的人</td><td>18%</td><td>49%</td></tr>
+      <tr><td>591 較貴／較便宜的雅房寫共生的比例</td><td>—</td><td>24%／7%</td></tr>
+    </tbody></table></div>
+</section>
+
+<section>
+  <h2>用詞</h2>
+  <ul class="plain">
+    <li><strong>大量貼文者</strong>：一週內貼出 5 間以上房間的人。<strong>專做雅房</strong>：他貼的房間六成以上是雅房。</li>
+    <li><strong>去掉重複</strong>：同一人在同一區貼同一種房型、同一個房號（沒有房號就看租金），只算一間。這是這次分析用的簡單做法。</li>
+    <li><strong>一般的</strong>：從便宜排到貴，正中間那一間。<strong>便宜的那一批</strong>：排在最前面一成到四分之一。</li>
+    <li><strong>和同一區的 591 比</strong>：每間房先和同行政區、同房型的 591 比，再取正中間的差距。</li>
+  </ul>
+</section>
+
+<section class="caveat">
+  <h2>限制</h2>
+  <ul class="plain">
+    <li>只有一週，而且這週有週末和 12/25 假日。</li>
+    <li>大量貼文者是用貼文數量判斷的。一家業者實際的規模，要累積幾個月才看得出來。</li>
+    <li>城市之間的差異，有一部分可能來自收了哪些社團。</li>
+    <li>臉書的租金是程式從貼文讀出來的，貼文把管理費或水電算進去時會偏高。</li>
+    <li>關鍵字比對會漏掉沒寫那些字的貼文，比例是偏低的估計。</li>
+    <li>底線的解釋，是拿個別業者公開講的算法去對價格，沒有直接看到這些貼文者的成本。</li>
+  </ul>
+</section>
+
+<section>
+  <h2>參考的業者說法</h2>
+  <ul class="plain">
+    <li>Tody 陶迪〈想當包租公 一張表教你老房挑出黃金屋〉，天下雜誌書摘，2021：<a href="https://www.cw.com.tw/article/5115555">cw.com.tw/article/5115555</a></li>
+    <li>〈另類包租婆淘金術 職業二房東擁30屋月賺45萬〉，鏡週刊，2023：<a href="https://www.mirrormedia.mg/story/20230510money002">mirrormedia.mg/story/20230510money002</a></li>
+    <li>〈從上班族到包租公 高材生靠3祕訣月收6位數〉，鏡週刊，2025：<a href="https://www.mirrormedia.mg/story/20250423money001">mirrormedia.mg/story/20250423money001</a></li>
+    <li>租寓〈包租代管費用有多少〉：<a href="https://www.zuyou.com.tw/blog/landlordknowhow/chartered-hosting-fee/">zuyou.com.tw</a></li>
+    <li>Ddio〈以租代買，需要更多元的二房東模式〉，2019：<a href="https://medium.com/rentea-tuesday/imaging-coop-rental-house-b60efce35b6b">medium.com/rentea-tuesday</a></li>
+  </ul>
+</section>
+</div>
+
+
+<footer class="foot">本報告以 <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant">CC BY-SA 4.0</a> 授權分享。資料來自<a href="https://rentalhouse.g0v.ddio.io/">開放台灣民間租屋資料</a>。原始碼：<a href="https://github.com/ddio/ddio-lab">github.com/ddio/ddio-lab</a></footer>
+</main>
+<script>
+const DATA={"split":{"台北市|整層拆開的":{"n":391,"hist":[0,0,8,10,24,47,61,82,73,49,14,10,6,2,1]},"台北市|個人分租（":{"n":89,"hist":[1,5,8,9,12,11,10,15,12,5,0,1,0,0,0]},"台北市|分不出來":{"n":8,"hist":[0,0,0,0,2,2,2,1,1,0,0,0,0,0,0]},"新北市|整層拆開的":{"n":249,"hist":[0,0,0,0,6,13,35,40,42,43,21,21,14,15,0]},"新北市|個人分租（":{"n":46,"hist":[0,0,3,5,6,3,4,7,5,8,2,1,0,2,0]},"新北市|分不出來":{"n":5,"hist":[0,0,1,0,0,0,0,0,1,0,0,1,0,2,0]}},"who591":{"台北市":{"room":0.2,"big":62.5,"mid":8.9,"one":28.4,"n":4688,"people":1490,"bigpeople":201,"max":116},"新北市":{"room":0.3,"big":43.2,"mid":15.2,"one":41.3,"n":4679,"people":1999,"bigpeople":143,"max":129},"桃園市":{"room":0.0,"big":42.3,"mid":15.5,"one":42.2,"n":3239,"people":1419,"bigpeople":126,"max":92},"台中市":{"room":0.0,"big":73.0,"mid":9.2,"one":17.9,"n":9543,"people":2083,"bigpeople":387,"max":205},"台南市":{"room":0.0,"big":26.0,"mid":20.4,"one":53.5,"n":1106,"people":595,"bigpeople":31,"max":24},"高雄市":{"room":0.0,"big":22.1,"mid":18.8,"one":59.0,"n":1753,"people":1038,"bigpeople":49,"max":29}},"rel":{"台北市|591":{"n":241,"hist":[12,18,31,37,29,23,18,31,15,4,6,5,4,1,0],"below8":42,"below6":14,"med":0.86,"under":3,"over":3},"台北市|fb":{"n":488,"hist":[1,5,16,19,38,60,73,98,86,54,14,11,6,2,1],"below8":9,"below6":1,"med":1.12,"under":0,"over":3},"新北市|591":{"n":169,"hist":[2,13,9,13,18,12,15,26,17,16,10,6,5,1,1],"below8":24,"below6":11,"med":1.09,"under":3,"over":3},"新北市|fb":{"n":300,"hist":[0,0,4,5,12,16,39,47,48,51,23,23,14,19,0],"below8":3,"below6":0,"med":1.26,"under":0,"over":0}},"who":{"台北市":{"room":21.7,"big":39.6,"mid":13.2,"one":25.5,"n":1390,"people":413},"新北市":{"room":10.1,"big":47.3,"mid":13.0,"one":29.5,"n":1165,"people":393},"桃園市":{"room":2.0,"big":37.5,"mid":15.9,"one":44.6,"n":296,"people":137},"台中市":{"room":0.0,"big":80.3,"mid":5.2,"one":14.4,"n":2248,"people":378},"台南市":{"room":1.6,"big":34.2,"mid":20.0,"one":44.2,"n":310,"people":142},"高雄市":{"room":2.0,"big":68.8,"mid":8.8,"one":20.4,"n":705,"people":173}},"ops":{"台北市":[[41,0],[38,0],[32,0],[28,0],[27,0],[24,0],[24,0],[23,0],[23,0],[22,1],[22,0],[20,1],[19,1],[19,0],[18,0],[18,0],[16,0],[15,1],[15,1],[15,0],[14,1],[14,0],[13,1],[13,1],[13,0],[13,0],[12,1],[12,0],[11,1],[11,0],[11,0],[11,0],[10,1],[10,1],[10,1],[10,0],[9,1],[8,0],[8,0],[8,0],[8,0],[7,1],[7,1],[7,1],[7,0],[7,0],[7,0],[6,1],[6,1],[6,1],[6,1],[6,1],[6,1],[6,1],[6,0],[6,0],[6,0],[6,0],[6,0],[5,1],[5,1],[5,1],[5,1],[5,1],[5,1],[5,1],[5,1],[5,1],[5,0]],"新北市":[[47,0],[35,0],[35,0],[35,0],[34,0],[30,0],[29,0],[27,0],[25,0],[23,0],[19,0],[18,0],[17,0],[14,0],[13,1],[12,1],[10,1],[10,0],[10,0],[9,1],[9,0],[9,0],[9,0],[9,0],[9,0],[8,1],[8,0],[8,0],[8,0],[7,1],[7,0],[7,0],[6,1],[6,1],[6,1],[6,1],[6,0],[6,0],[6,0],[6,0],[6,0],[5,1],[5,1],[5,1],[5,1],[5,1],[5,1],[5,1],[5,0],[5,0],[5,0],[5,0],[5,0],[5,0]],"桃園市":[[27,0],[17,0],[11,0],[10,0],[10,0],[8,0],[7,0],[6,1],[6,0],[5,0],[5,0],[5,0]],"台中市":[[176,0],[165,0],[125,0],[119,0],[93,0],[85,0],[83,0],[74,0],[69,0],[51,0],[50,0],[42,0],[39,0],[38,0],[32,0],[32,0],[31,0],[28,0],[25,0],[23,0],[23,0],[23,0],[22,0],[21,0],[17,0],[14,0],[14,0],[13,0],[12,0],[11,0],[11,0],[10,0],[10,0],[9,0],[9,0],[9,0],[9,0],[8,0],[8,0],[7,0],[7,0],[7,0],[7,0],[7,0],[7,0],[7,0],[7,0],[7,0],[7,0],[6,0],[6,0],[6,0],[6,0],[6,0],[6,0],[6,0],[6,0],[5,0],[5,0],[5,0],[5,0],[5,0],[5,0],[5,0],[5,0],[5,0],[5,0],[5,0]],"台南市":[[20,0],[17,0],[12,0],[8,0],[7,0],[6,0],[6,0],[5,1],[5,0],[5,0],[5,0],[5,0],[5,0],[5,0]],"高雄市":[[58,0],[42,0],[36,0],[26,0],[25,0],[24,0],[21,0],[21,0],[21,0],[18,0],[17,0],[14,0],[14,0],[13,0],[12,0],[11,0],[11,0],[10,0],[9,1],[9,0],[8,0],[8,0],[8,0],[7,0],[7,0],[7,0],[7,0],[7,0],[6,0],[6,0],[6,0],[5,1],[5,0]]},"price":{"台北市|591":{"q":[6000,7500,9700,12800,14800],"n":241,"hist":[1,3,12,27,31,29,25,23,13,25,12,16,7,3,4,6]},"新北市|591":{"q":[5000,6600,8800,10900,12000],"n":175,"hist":[4,12,10,21,24,22,21,21,15,15,6,1,1,0,1,0]},"台北市|fb":{"q":[9000,10900,13000,14800,15800],"n":487,"hist":[0,0,1,6,10,28,34,49,42,68,92,84,30,27,7,3]},"新北市|fb":{"q":[8500,9800,10933,12300,13800],"n":303,"hist":[0,0,3,8,10,22,54,58,52,49,24,20,2,1,0,0]}}};
+const CITIES=['台北市','新北市','台中市','高雄市','桃園市','台南市'];
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;return e}
+function svg(w,h){return el('svg',{viewBox:`0 0 ${w} ${h}`,role:'img'})}
+function tip(node,t){node.appendChild(el('title',{},t));return node}
+
+// 1. 方格圖：臉書與 591 並排
+try{(function(){
+  const keys=[['room','--c-room','專做雅房的大量貼文者'],['big','--c-big','其他大量貼文者'],['mid','--c-mid','貼 3–4 間的人'],['one','--c-one','只貼一兩間的人']];
+  const box=document.getElementById('waffles'); let rows='';
+  function split(w){const raw=keys.map(k=>w[k[0]]); const fl=raw.map(Math.floor); const rest=100-fl.reduce((a,b)=>a+b,0);
+    raw.map((v,i)=>[v-fl[i],i]).sort((a,b)=>b[0]-a[0]).slice(0,rest).forEach(x=>fl[x[1]]++); return fl}
+  function grid(c,src,fl){let cells=''; keys.forEach((k,i)=>{for(let j=0;j<fl[i];j++)cells+=`<i style="background:var(${k[1]})" title="${c} ${src}｜${k[2]} ${fl[i]}%"></i>`}); return `<div class="grid">${cells}</div>`}
+  CITIES.forEach(c=>{
+    const f=DATA.who[c], b=DATA.who591[c]; const ff=split(f), bf=split(b);
+    const d=document.createElement('div'); d.className='waffle';
+    d.innerHTML=`<h4>${c}</h4><div class="pair"><div><span>臉書</span>${grid(c,'臉書',ff)}<p>${f.people.toLocaleString()} 人貼出 ${f.n.toLocaleString()} 間</p></div><div><span>591</span>${grid(c,'591',bf)}<p>${b.people.toLocaleString()} 人貼出 ${b.n.toLocaleString()} 間</p></div></div>`; box.appendChild(d);
+    rows+=`<tr><td>${c} 臉書</td>${ff.map(v=>`<td>${v}%</td>`).join('')}<td>${f.people.toLocaleString()}</td><td>${f.n.toLocaleString()}</td></tr><tr><td>${c} 591</td>${bf.map(v=>`<td>${v}%</td>`).join('')}<td>${b.people.toLocaleString()}</td><td>${b.n.toLocaleString()}</td></tr>`;
+  });
+  document.getElementById('waffle-table').innerHTML=`<table><thead><tr><th></th><th>專做雅房的大量貼文者</th><th>其他大量貼文者</th><th>貼 3–4 間</th><th>只貼一兩間</th><th>帳號數</th><th>房間數</th></tr></thead><tbody>${rows}</tbody></table>`;
+})()}catch(e){}
+
+// 2. 每個大量貼文者的規模（點狀圖，對數橫軸）
+try{(function(){
+  const W=720,L=64,R=24,rowH=86,T=8,H=T+rowH*CITIES.length+34; const s=svg(W,H);
+  const x=v=>L+(Math.log(v)-Math.log(5))/(Math.log(200)-Math.log(5))*(W-L-R);
+  [5,10,20,50,100,200].forEach(t=>{s.appendChild(el('line',{x1:x(t),x2:x(t),y1:T,y2:H-30,stroke:css('--rule'),'stroke-width':1}));s.appendChild(el('text',{x:x(t),y:H-12,'text-anchor':'middle','font-size':12,fill:css('--muted')},t+' 間'))});
+  CITIES.forEach((c,i)=>{
+    const cy=T+rowH*i+rowH/2; s.appendChild(el('text',{x:0,y:cy+4,'font-size':13,'font-weight':500},c));
+    const cols={}; DATA.ops[c].slice().sort((a,b)=>a[0]-b[0]).forEach(o=>{
+      const px=Math.round(x(o[0])/9)*9; const k=cols[px]=(cols[px]||0)+1; const off=(k%2?1:-1)*Math.floor(k/2)*7.6;
+      tip(s.appendChild(el('circle',{cx:px,cy:cy+off*0.62,r:3.4,fill:css(o[1]?'--c-room':'--c-big'),stroke:'#fff','stroke-width':1.5})),`${c}｜一週 ${o[0]} 間｜${o[1]?'專做雅房':'套房、整層或混合'}`);
+    });
+  });
+  const top=DATA.ops['台中市'][0][0]; s.appendChild(el('text',{x:x(top)-8,y:T+rowH*2+rowH/2-14,'text-anchor':'end','font-size':12},'最大一家 '+top+' 間'));
+  document.getElementById('strip').appendChild(s);
+})()}catch(e){}
+
+// 共用：對照點圖（591 vs 臉書）
+function dumbbell(id,rows,max,unit){ if(!document.getElementById(id)) return;
+  const W=720,L=250,R=46,rowH=34,T=6,H=T+rowH*rows.length+26; const s=svg(W,H); const x=v=>L+34+v/max*(W-L-R-34);
+  for(let t=0;t<=max;t+=max/4){s.appendChild(el('line',{x1:x(t),x2:x(t),y1:T,y2:H-24,stroke:css('--rule')}));s.appendChild(el('text',{x:x(t),y:H-8,'text-anchor':'middle','font-size':12,fill:css('--muted')},t+unit))}
+  rows.forEach((r,i)=>{const y=T+rowH*i+rowH/2; const [name,fb,b5]=r;
+    s.appendChild(el('text',{x:L-12,y:y+4,'text-anchor':'end','font-size':13},name));
+    s.appendChild(el('line',{x1:x(Math.min(fb,b5)),x2:x(Math.max(fb,b5)),y1:y,y2:y,stroke:css('--rule'),'stroke-width':2}));
+    tip(s.appendChild(el('circle',{cx:x(b5),cy:y,r:6,fill:css('--b591'),stroke:'#fff','stroke-width':2})),`${name}｜591 ${b5}${unit}`);
+    tip(s.appendChild(el('circle',{cx:x(fb),cy:y,r:6,fill:css('--fb'),stroke:'#fff','stroke-width':2})),`${name}｜臉書 ${fb}${unit}`);
+    const fbRight=fb>=b5;
+    s.appendChild(el('text',{x:x(fb)+(fbRight?10:-10),y:y+4,'text-anchor':fbRight?'start':'end','font-size':12,'font-weight':700},fb+unit));
+    s.appendChild(el('text',{x:x(b5)+(fbRight?-10:10),y:y+4,'text-anchor':fbRight?'end':'start','font-size':12,fill:css('--muted')},b5+unit));
+  });
+  document.getElementById(id).appendChild(s);
+}
+dumbbell('dumb',[['貼文寫明共生、共居',50,25],['提到公共空間、客廳共用',67,20],['提到定期打掃',28,5],['來自一週貼 5 間以上的人',53,24],['來自只貼 1 間的人',18,54],['位在中間樓層（非一樓、頂樓）',82,47],['位在松山區',19,7],['位在士林、北投',3,13]],100,'%');
+dumbbell('mix',[['整層住家占比',37,58],['套房占比',33,39],['雅房占比',12,2],['有寫租金',98.5,100],['有寫行政區',96,100],['有寫坪數',35,100]],100,'%');
+
+// 3. 貼文字樣（小倍數橫條）
+try{(function(){
+  const groups=[['台北 專做雅房（33 家）','--c-room',[['服務費',59],['租金補貼',58],['共生、共居',47],['可短租',41],['電梯',34],['免仲介費',29],['可養寵物',25],['限女',10]]],
+                ['台中 套房為主（28 家）','--c-big',[['服務費',93],['電梯',71],['租金補貼',56],['可養寵物',34],['代管、包租公司',31],['整棟',11],['免仲介費',2],['共生、共居',0]]],
+                ['高雄 整層為主（25 家）','--c-big',[['代管、包租公司',95],['電梯',55],['服務費',54],['租金補貼',49],['可短租',45],['可養寵物',27],['免仲介費',2],['共生、共居',0]]]];
+  const wrap=document.getElementById('words'); wrap.style.display='grid'; wrap.style.gridTemplateColumns='repeat(auto-fit,minmax(13.5rem,1fr))'; wrap.style.gap='1rem 1.2rem';
+  groups.forEach(g=>{const W=260,L=104,rowH=24,H=rowH*g[2].length+4; const s=svg(W,H); const d=document.createElement('div');
+    d.innerHTML=`<div style="font-size:.88rem;font-weight:700;margin-bottom:.3rem">${g[0]}</div>`;
+    g[2].forEach((r,i)=>{const y=i*rowH+4; s.appendChild(el('text',{x:L-8,y:y+13,'text-anchor':'end','font-size':12},r[0]));
+      const w=Math.max(1,r[1]/100*(W-L-40)); tip(s.appendChild(el('rect',{x:L,y:y+2,width:w,height:14,fill:css(g[1])})),`${g[0]}｜${r[0]} ${r[1]}%`);
+      s.appendChild(el('text',{x:L+w+6,y:y+13,'font-size':12,fill:css('--muted')},r[1]+'%'))});
+    d.appendChild(s); wrap.appendChild(d)});
+})()}catch(e){}
+
+// 4. 臉書雅房開價相對同區整層公寓每房租金
+try{(function(){
+  const box=document.getElementById('hist'); box.style.display='grid'; box.style.gridTemplateColumns='repeat(auto-fit,minmax(17rem,1fr))'; box.style.gap='1.2rem 2rem';
+  const B1={'台北市':77,'新北市':92};
+  ['台北市','新北市'].forEach(c=>{
+    const b=DATA.split[c+'|整層拆開的']; const W=360,L=6,R=6,half=110,T=24,H=T+half+22; const s=svg(W,H);
+    const n=b.hist.length, bw=(W-L-R)/n; const x=v=>L+(v-0.4)/0.1*bw; const mx=Math.max(...b.hist.map(v=>v/b.n));
+    s.appendChild(el('rect',{x:x(0.6),y:T,width:x(0.8)-x(0.6),height:half,fill:css('--band')}));
+    b.hist.forEach((v,i)=>{const h=v/b.n/mx*(half-6); tip(s.appendChild(el('rect',{x:L+i*bw+1,y:T+half-h,width:bw-2,height:Math.max(h,0.5),fill:css('--fb')})),`${c} 臉書｜每房租金的 ${(0.4+i*0.1).toFixed(1)}–${(0.5+i*0.1).toFixed(1)} 倍：${(100*v/b.n).toFixed(0)}%`)});
+    s.appendChild(el('line',{x1:L,x2:W-R,y1:T+half,y2:T+half,stroke:css('--rule')}));
+    [[0.5,'0.5 倍'],[1.0,'1 倍'],[1.5,'1.5 倍']].forEach(t=>s.appendChild(el('text',{x:x(t[0]),y:T+half+16,'text-anchor':'middle','font-size':11,fill:css('--muted')},t[1])));
+    s.appendChild(el('line',{x1:x(1.0),x2:x(1.0),y1:T-6,y2:T+half,stroke:css('--ink'),'stroke-width':2}));
+    s.appendChild(el('text',{x:L,y:12,'font-size':13,'font-weight':700},c));
+    s.appendChild(el('text',{x:W-R,y:12,'text-anchor':'end','font-size':11,fill:css('--muted')},'高過整層租金 '+B1[c]+'%'));
+    const d=document.createElement('div'); d.appendChild(s); box.appendChild(d);
+  });
+})()}catch(e){}
+
+// 5. 台中套房的租金差距
+try{(function(){
+  const rows=[['一週貼 20 間以上的人（占 68%）',39,'--c-big'],['其他貼文者（占 32%）',8,'--c-mid']]; const W=720,L=250,rowH=40,H=rowH*rows.length+26; const s=svg(W,H); const x=v=>L+v/50*(W-L-60);
+  [0,10,20,30,40,50].forEach(t=>{s.appendChild(el('line',{x1:x(t),x2:x(t),y1:0,y2:H-24,stroke:css('--rule')}));s.appendChild(el('text',{x:x(t),y:H-8,'text-anchor':'middle','font-size':12,fill:css('--muted')},(t?'+':'')+t+'%'))});
+  rows.forEach((r,i)=>{const y=i*rowH+8; s.appendChild(el('text',{x:L-12,y:y+16,'text-anchor':'end','font-size':13},r[0]));
+    tip(s.appendChild(el('rect',{x:x(0),y:y,width:x(r[1])-x(0),height:24,fill:css(r[2])})),`${r[0]}｜比同區 591 高 ${r[1]}%`);
+    s.appendChild(el('text',{x:x(r[1])+8,y:y+17,'font-size':13,'font-weight':700},'高 '+r[1]+'%'))});
+  document.getElementById('tcbar').appendChild(s);
+})()}catch(e){}
+
+// 6. 量
+try{(function(){
+  const rows=[['台中市',9625,3187],['新北市',4814,1225],['台北市',4673,1444],['桃園市',3268,347],['高雄市',1785,725],['台南市',1124,348]]; const W=720,L=64,rowH=40,H=rowH*rows.length; const s=svg(W,H); const x=v=>v/10000*(W-L-70);
+  rows.forEach((r,i)=>{const y=i*rowH+4; s.appendChild(el('text',{x:0,y:y+20,'font-size':13,'font-weight':500},r[0]));
+    [[r[1],'--b591',0,'591'],[r[2],'--fb',16,'臉書']].forEach(q=>{tip(s.appendChild(el('rect',{x:L,y:y+q[2],width:Math.max(2,x(q[0])),height:13,fill:css(q[1])})),`${r[0]}｜${q[3]} ${q[0].toLocaleString()} 間`);
+      s.appendChild(el('text',{x:L+x(q[0])+6,y:y+q[2]+11,'font-size':12,fill:css('--muted')},q[0].toLocaleString()))})});
+  document.getElementById('vol').appendChild(s);
+})()}catch(e){}
+
+</script>
+</body>
+</html>
