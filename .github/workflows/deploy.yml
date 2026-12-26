@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: 每一頁都要有社群分享圖文
+      - name: 每一頁都要有社群分享圖文與流量統計
         run: python3 tools/check_social.py
 
   deploy:
