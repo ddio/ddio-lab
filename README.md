@@ -20,6 +20,7 @@ build.sh               重建整個站
 ## 規則
 
 1. **每一頁都要有社群分享圖文。** `site/` 底下每個 `index.html` 都要有 `og:title`、`og:description`、`og:image`、`og:url` 和 `twitter:card`（`summary_large_image`），而且每頁有自己的 1200×630 分享圖 `og.png`、自己的標題和一句話摘要，不共用。`tools/check_social.py` 會檢查，不合格不部署。
+   - **分享圖優先用該頁的視覺化圖表。** 在 `pages.json` 用 `og_figure` 指定頁面上的圖表，標題要和那張圖講同一件事；沒有圖表的頁才用大數字版（`og_stat`）。
 2. **每一頁有自己的網址。** 報告分成幾篇就有幾個路徑，不用 `#` 切換。
 3. **只放靜態檔。** 新增專案不需要動 DNS 或伺服器設定。
 4. 專案代稱用英文小寫加連字號。
