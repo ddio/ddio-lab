@@ -38,4 +38,7 @@ build.sh               重建整個站
 
 ## 授權
 
-內容以 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant) 分享。引用的資料集各自依原授權。
+- 程式（建置與檢查腳本、圖表程式、skill、CI 設定）：[MIT](LICENSE-MIT)
+- 內容（報告文字、圖表、分享圖、彙總數字、說明文件）：[CC BY-SA 4.0](LICENSE-CC-BY-SA-4.0)
+
+引用的資料集各自依原授權。
