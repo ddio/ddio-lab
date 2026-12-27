@@ -90,6 +90,8 @@ thead th{font-weight:500;color:var(--muted);font-size:.8rem;border-bottom:1px so
 .next{display:inline-block;color:var(--ink);font-size:.95rem;font-weight:700;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:.05rem}
 .next::after{content:" →"}
 .card .next{align-self:flex-start;margin-top:.2rem;font-size:.86rem}
+.said{margin:.5rem 0 .2rem;padding:0 0 0 .9rem;border-left:1px solid var(--ink);color:var(--muted);font-size:.9rem;line-height:1.7}
+.said::before{content:"作者：";color:var(--ink)}
 .foot{margin-top:3rem;border-top:1px solid var(--ink);padding-top:.8rem;font-size:.8rem;color:var(--muted);line-height:1.7}
 .caveat{border-top:1px solid var(--ink);padding-top:1rem}
 @media (max-width:420px){body{font-size:16px} h1{font-size:2rem} .q .ask{font-size:1.25rem}}
@@ -111,6 +113,7 @@ thead th{font-weight:500;color:var(--muted);font-size:.8rem;border-bottom:1px so
   <a href="#taichung" data-tab="taichung">三、台中的大戶</a>
   <a href="#open" data-tab="open">四、還沒有答案的現象</a>
   <a href="#appendix" data-tab="appendix">附錄：資料與方法</a>
+  <a href="#making-of" data-tab="making-of">附錄：製作過程</a>
 </nav>
 
 <!-- ============ 摘要 ============ -->
@@ -425,6 +428,103 @@ thead th{font-weight:500;color:var(--muted);font-size:.8rem;border-bottom:1px so
 </section>
 </div>
 
+<!-- ============ 附錄：製作過程 ============ -->
+<div class="part" id="part-making-of">
+<section>
+  <h2>這份報告是怎麼做出來的</h2>
+  <p>分析和撰寫由 Claude（Anthropic 的 AI 模型）執行，作者 Ddio 提問、審閱、糾正。從第一個問題到上線約兩小時二十分鐘，初版之後作者提了 16 次意見，報告每次都跟著改。這一頁記下改了什麼、為什麼改，並附上作者當時的原話。</p>
+  <figure>
+    <figcaption>兩個多小時裡的 16 次意見</figcaption>
+    <div id="timeline"><svg viewBox="0 0 660 132" role="img" aria-label="12:28 提出第一個問題，12:50 初版，13:40 改成研究報告，14:47 上線；其間作者提了 16 次意見" style="width:100%;height:auto;display:block;font-family:var(--body)"><line x1="20" y1="84" x2="640" y2="84" stroke="#111" stroke-width="1"/><line x1="76.4" y1="84" x2="76.4" y2="89" stroke="#111" stroke-width="1"/><text x="76.4" y="104" font-size="11" fill="#5f5f5f" text-anchor="middle">12:30</text><line x1="189.1" y1="84" x2="189.1" y2="89" stroke="#111" stroke-width="1"/><text x="189.1" y="104" font-size="11" fill="#5f5f5f" text-anchor="middle">13:00</text><line x1="301.8" y1="84" x2="301.8" y2="89" stroke="#111" stroke-width="1"/><text x="301.8" y="104" font-size="11" fill="#5f5f5f" text-anchor="middle">13:30</text><line x1="414.5" y1="84" x2="414.5" y2="89" stroke="#111" stroke-width="1"/><text x="414.5" y="104" font-size="11" fill="#5f5f5f" text-anchor="middle">14:00</text><line x1="527.2" y1="84" x2="527.2" y2="89" stroke="#111" stroke-width="1"/><text x="527.2" y="104" font-size="11" fill="#5f5f5f" text-anchor="middle">14:30</text><line x1="639.9" y1="84" x2="639.9" y2="89" stroke="#111" stroke-width="1"/><text x="639.9" y="104" font-size="11" fill="#5f5f5f" text-anchor="middle">15:00</text><rect x="210.7" y="58" width="2" height="26" fill="#b3261e"/><rect x="218.1" y="58" width="2" height="26" fill="#b3261e"/><rect x="225.7" y="58" width="2" height="26" fill="#b3261e"/><rect x="233.2" y="58" width="2" height="26" fill="#b3261e"/><rect x="240.7" y="58" width="2" height="26" fill="#b3261e"/><rect x="270.8" y="58" width="2" height="26" fill="#b3261e"/><rect x="274.5" y="58" width="2" height="26" fill="#b3261e"/><rect x="282" y="58" width="2" height="26" fill="#b3261e"/><rect x="338.4" y="58" width="2" height="26" fill="#b3261e"/><rect x="372.2" y="58" width="2" height="26" fill="#b3261e"/><rect x="387.2" y="58" width="2" height="26" fill="#b3261e"/><rect x="421.1" y="58" width="2" height="26" fill="#b3261e"/><rect x="424.7" y="58" width="2" height="26" fill="#b3261e"/><rect x="443.5" y="58" width="2" height="26" fill="#b3261e"/><rect x="484.9" y="58" width="2" height="26" fill="#b3261e"/><rect x="507.4" y="58" width="2" height="26" fill="#b3261e"/><line x1="68.8" y1="36" x2="68.8" y2="84" stroke="#111" stroke-width="1"/><text x="68.8" y="14" font-size="13" font-weight="700" fill="#111" text-anchor="middle">第一個問題</text><text x="68.8" y="29" font-size="11" fill="#5f5f5f" text-anchor="middle">12:28</text><line x1="151.5" y1="36" x2="151.5" y2="84" stroke="#111" stroke-width="1"/><text x="151.5" y="14" font-size="13" font-weight="700" fill="#111" text-anchor="middle">初版</text><text x="151.5" y="29" font-size="11" fill="#5f5f5f" text-anchor="middle">12:50</text><line x1="339.3" y1="36" x2="339.3" y2="84" stroke="#111" stroke-width="1"/><text x="339.3" y="14" font-size="13" font-weight="700" fill="#111" text-anchor="middle">改成研究報告</text><text x="339.3" y="29" font-size="11" fill="#5f5f5f" text-anchor="middle">13:40</text><line x1="591.1" y1="36" x2="591.1" y2="84" stroke="#111" stroke-width="1"/><text x="591.1" y="14" font-size="13" font-weight="700" fill="#111" text-anchor="middle">上線</text><text x="591.1" y="29" font-size="11" fill="#5f5f5f" text-anchor="middle">14:47</text><rect x="20" y="118" width="2" height="12" fill="#b3261e"/><text x="28" y="128" font-size="11" fill="#5f5f5f">作者的一次意見</text></svg></div>
+    <p class="src">2026/12/26 下午，依對話紀錄的時間。</p>
+  </figure>
+  <p class="how">能這麼快，是因為資料已經備好：臉書貼文的收集和欄位整理在之前十天做完，591 用的是公開的月資料。</p>
+</section>
+
+<section>
+  <h2>一、問題換了</h2>
+  <p>初版回答的是「臉書和 591 差多少」，結論有四句：量約 591 的三成、地點相同而房型不同、套房和雅房貴兩成多、屋主沒有比較多。</p>
+  <ul class="plain">
+    <li><strong>「屋主沒有比較多」反駁的是一個沒有人提出的說法。</strong>作者的懷疑一直是「臉書上現在都是共生宅業者」。直接去查，雙北臉書的雅房有一半的貼文自己寫了共生或共居。
+      <blockquote class="said">其實我也沒說臉書房東多，我本來就懷疑現在都是共生宅業者</blockquote></li>
+    <li><strong>主問題改成「誰在用臉書招租」。</strong>作者先提議把各城市經營臉書的業者寫成一條獨立的軸線，接著把它定為主問題。量和租金的比較退到附錄。
+      <blockquote class="said">改一下目前的寫法，讓他更像研究報告，主要問題意識是，誰在用臉書招租。比較接近敘述統計的部分，可以有，但不用是主角。也可以提到幾個有趣，但還沒有嚴謹推論的現象。</blockquote></li>
+  </ul>
+</section>
+
+<section>
+  <h2>二、臉書和 591 不是同一群房子</h2>
+  <ul class="plain">
+    <li><strong>初版把兩邊當成同一群房子來比價格。</strong>作者指出兩邊未必是同一個母體，可能只有部分交集。
+      <blockquote class="said">感覺你假設臉書和 591 都代表同一個母體，但其實不是，我也不確定兩者是否其實只有部分交集</blockquote></li>
+    <li><strong>重疊的估計講過頭了。</strong>Claude 接著估出「五到七成在 591 找得到幾乎一樣的」，但這只是有寫坪數的少數貼文裡的比例。換算回全部，每 100 間只有 18 間找得到相似的，而且換一個行政區去找也有兩成配得到。重疊多少，現在放在「還沒有答案的現象」。
+      <blockquote class="said">從統計上，雙方各有特色，而且你真的能從資料對到的有限吧</blockquote></li>
+    <li><strong>591 的便宜雅房，被說成房東把閒置房間拿出來租。</strong>作者說有，但不是全部。資料裡這些雅房由屋主刊登的只占一半左右。
+      <blockquote class="said">591 不一定是房東閒置雅房，有，但不是全部</blockquote></li>
+    <li><strong>只讀了一邊的文字。</strong>臉書看的是貼文內容，591 只看了欄位，等於拿臉書的關鍵字去比 591 的空白。補讀 591 的標題和說明後，591 的雅房也有寫共生的：新北是 19%，臉書是 49%。
+      <blockquote class="said">你有去分析 591 的物件說明嗎</blockquote></li>
+    <li><strong>摘要的圖原本只畫臉書。</strong>當時第一句結論是「多數是大量貼文的人，不是個人」。作者要求加上 591 對照，結果 591 也一樣：一週貼 5 間以上的帳號，台北臉書占 61%，591 占 63%。這句改成「這點和 591 一樣」，臉書真正不同的是專做雅房的業者。
+      <blockquote class="said">摘要視覺化很棒，可以做和 591 對照嗎</blockquote></li>
+  </ul>
+</section>
+
+<section>
+  <h2>三、「拆成雅房有沒有比較貴」改了七次</h2>
+  <ul class="plain">
+    <li><strong>起點是一個詮釋。</strong>臉書連便宜的雅房都比 591 貴。作者指出這表示業者開價有門檻，和營運成本有關。
+      <blockquote class="said">方法論詮釋不對，p25 雅房臉書高比較多，應該表示臉書的業者，開價有基本門檻？應該和營運成本有關</blockquote></li>
+    <li><strong>成本的假設錯了。</strong>起初假設業者用市價承租、再賺兩成，算出來的門檻和實際價格對不上。作者要 Claude 去讀業者公開的說法；業者講的是用市價六到八折承租，照這個算就對得起來。</li>
+    <li><strong>門檻畫成一個固定金額。</strong>作者指出業者付給房東的租金跟著地段走。改成各行政區整層公寓平均每房的租金。
+      <blockquote class="said">賠錢線為何是固定的？應該是相對於原本的租金？</blockquote></li>
+    <li><strong>「行情的幾折」太抽象。</strong>作者的說法是：房間加起來應該高過整層原本的租金，誰來做都一樣。圖改成一條一比一的線，文字用松山區的例子說明。
+      <blockquote class="said">這個概念有點抽象，原則上分租雅房加起來，應該要高過那層公寓原本租金才對，不管是什麼業者或屋主都是如此</blockquote></li>
+    <li><strong>基準偏高。</strong>圖用的是各區一般的整層公寓，但作者指出共生宅通常拿屋況差的房子，起始租金本來就低。所以圖上的差距是低估的，另外用便宜那一批當基準算了一次。
+      <blockquote class="said">共生宅的特點是，通常會拿狀況差的房子，起始租金就會低</blockquote></li>
+    <li><strong>同一條線被拿去量 591 的雅房。</strong>得出「591 台北有六成做不到」，還附了三個解釋。作者指出出租整層和出租雅房的不是同一種屋主：591 上本來就以雅房刊登的，多半是一直在分租的房子，成本結構不同。這個比較和三個解釋都刪掉，591 的雅房只另外描述。
+      <blockquote class="said">你的方法有問題，會出租整層的，和出租雅房的，本來就不是同一種屋主，無法直接比較</blockquote></li>
+    <li><strong>臉書的雅房也不全是整層拆開的。</strong>再分成「整層拆開的」和「個人分租」，只有前者和整層租金比。這個分類靠三個跡象判斷，沒有人工抽查過。</li>
+  </ul>
+</section>
+
+<section>
+  <h2>四、寫法</h2>
+  <ul class="plain">
+    <li><strong>先講發現，再講怎麼比。</strong>初版每一節都先交代方法。作者要求反過來，讀者才能判斷這一節要不要讀。
+      <blockquote class="said">不夠白話，你都先講方法論，才講發現，應該要反過來，才能讓讀者判斷這節他想不想讀</blockquote></li>
+    <li><strong>版面。</strong>第一版圖表用了圓角和粗框線，作者說這是 AI 常見的樣子，改成接近報導的樣式。
+      <blockquote class="said">你出現了 AI 常用的圓角 + 粗 border，給我更接近專業報導的樣式風格</blockquote></li>
+    <li><strong>不寫分析者的考量。</strong>文中有六處像「這個比法不適用於 591 的雅房」這樣的句子，講的是怎麼比、為什麼這樣比。作者指出這不是對讀者說話的方式，都改成直接講結果。
+      <blockquote class="said">你把自己的思考過程寫進去了，這個不是對讀者說話的方式</blockquote></li>
+  </ul>
+</section>
+
+<section>
+  <h2>這些修改的共同點</h2>
+  <ul class="plain">
+    <li><strong>多數是資料裡沒有寫的前提。</strong>誰會把房子整層出租、共生宅拿什麼樣的房子、業者用幾折承租，這些都不在欄位裡。模型拿到數字就照字面比；知道這個行業怎麼運作的人，才看得出哪兩個數字不能放在一起。</li>
+    <li><strong>其餘是漏做的對照。</strong>只讀一邊的文字、只畫一邊的圖。補上之後，兩個原本像是臉書特色的結論，變成兩邊都有。</li>
+    <li><strong>沒有變的。</strong>台中大量貼文者的套房比同區 591 貴，這個發現從第一輪分析到最後都在。</li>
+  </ul>
+</section>
+
+<section class="caveat">
+  <h2>沒有放進報告的</h2>
+  <ul class="plain">
+    <li><strong>把雙北依行政區分成幾個次市場。</strong>試算過，一週的資料不夠把分組定下來。</li>
+    <li><strong>分析程式。</strong>程式讀的是臉書貼文原文，原文不公開，外人無法重跑；其中一半是上面被放棄的比法。報告用到的彙總數字在<a href="https://github.com/ddio/ddio-lab/tree/main/projects/fb-rental-first-look/data">倉庫</a>裡。</li>
+  </ul>
+</section>
+
+<section>
+  <h2>這一頁是怎麼寫的</h2>
+  <p>這一頁也是 Claude 寫的：從當天的對話紀錄找出作者的每一次意見，整理成上面的轉折，再由作者審閱。做法寫成了一份可以重複使用的說明，和這次整理出來的幾條分析檢查，都放在倉庫裡。</p>
+  <ul class="plain">
+    <li><a href="https://github.com/ddio/ddio-lab/blob/main/.claude/skills/making-of/SKILL.md">製作過程頁的寫法（making-of skill）</a></li>
+    <li><a href="https://github.com/ddio/ddio-lab/blob/main/CLAUDE.md">分析前與分析中的檢查（CLAUDE.md）</a></li>
+  </ul>
+</section>
+</div>
+
 <footer class="foot">本報告以 <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant">CC BY-SA 4.0</a> 授權分享。資料來自<a href="https://rentalhouse.g0v.ddio.io/">開放台灣民間租屋資料</a>。原始碼：<a href="https://github.com/ddio/ddio-lab">github.com/ddio/ddio-lab</a></footer>
 </main>
 <script>
@@ -539,7 +639,7 @@ dumbbell('mix',[['整層住家占比',37,58],['套房占比',33,39],['雅房占�
 
 // 分頁
 (function(){
-  const ids=['summary','who','coliving','taichung','open','appendix']; document.documentElement.classList.add('js');
+  const ids=['summary','who','coliving','taichung','open','appendix','making-of']; document.documentElement.classList.add('js');
   function show(){let h=(location.hash||'').slice(1); if(ids.indexOf(h)<0)h='summary';
     ids.forEach(i=>{document.getElementById('part-'+i).classList.toggle('on',i===h); const a=document.querySelector('.tabs a[data-tab="'+i+'"]'); if(i===h)a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current')})}
   document.addEventListener('click',e=>{const a=e.target.closest('a[data-tab],a[data-go]'); if(!a)return; e.preventDefault(); location.hash=a.dataset.tab||a.dataset.go; show(); window.scrollTo(0,0)});

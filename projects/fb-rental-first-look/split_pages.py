@@ -1,4 +1,4 @@
-"""把 build.py 產生的單頁報告拆成六個靜態頁，並寫入每頁的社群分享資訊。
+"""把 build.py 產生的單頁報告拆成各篇的靜態頁，並寫入每頁的社群分享資訊。
 輸出：site/fb-rental-first-look/[<篇>/]index.html；分享圖由 tools/og.py 依 pages.json 產生。"""
 import json, os, re, html
 HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(os.path.dirname(HERE))
@@ -47,7 +47,7 @@ for p in PAGES:
     h=head.replace('<link rel="stylesheet"',meta+'<link rel="stylesheet"',1)
     nav='<nav class="tabs" aria-label="篇章">\n'+'\n'.join('  <a href="%s"%s>%s</a>'%(href(pid,q['id']),' aria-current="page"' if q['id']==pid else '',q['nav']) for q in PAGES)+'\n</nav>'
     part=parts[pid].replace('<div class="part" id="part-%s">'%pid,'<div class="part on">')
-    part=re.sub(r'href="#(\w+)" data-go="\w+"',lambda m:'href="%s"'%href(pid,m.group(1)),part)
+    part=re.sub(r'href="#([\w-]+)" data-go="[\w-]+"',lambda m:'href="%s"'%href(pid,m.group(1)),part)
     d=OUT if pid==ids[0] else os.path.join(OUT,pid); os.makedirs(d,exist_ok=True)
     open(os.path.join(d,'index.html'),'w',encoding='utf-8').write(h+nav+'\n'+part+'\n'+footer+'\n</main>\n<script>'+script+'</script>\n</body>\n</html>\n')
 print('wrote',len(PAGES),'pages to',OUT)
